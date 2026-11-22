@@ -25,8 +25,8 @@
     <dl class="facts">
       <div><dt>Role</dt><dd>Solo founder: product, architecture, build</dd></div>
       <div><dt>Timeline</dt><dd>Since September 2025</dd></div>
-      <div><dt>Status</dt><dd>Private beta, first production run</dd></div>
-      <div><dt>Stack</dt><dd>Next.js, Supabase, AWS Bedrock (Claude), Vercel</dd></div>
+      <div><dt>Status</dt><dd>Closed testing with first users</dd></div>
+      <div><dt>Stack</dt><dd>Next.js, Supabase (Postgres hybrid search), AWS Bedrock (Claude), Mistral embeddings</dd></div>
     </dl>
 
     <dl class="summary">
@@ -53,7 +53,7 @@
 
     <h2>Architecture</h2>
     <figure>
-      <div class="plate"><img src="../assets/diagrams/rndrdy-architecture.svg" alt="Architecture: browser, Next.js web app on Vercel in Frankfurt, Supabase in Frankfurt with tenant isolation, AWS Bedrock with EU-only inference for Claude, vision and embeddings." width="960" height="400"></div>
+      <div class="plate"><img src="../assets/diagrams/rndrdy-architecture.svg" alt="Architecture: browser, Next.js web app, Supabase in Frankfurt with tenant isolation and hybrid search, AWS Bedrock with EU-only inference for Claude, vision and embeddings, with embeddings moving to Mistral in the EU." width="960" height="400"></div>
       <figcaption><b>Fig. 2</b>System architecture. Applications describe unpublished R&amp;D, so hosting, data and model inference all stay in the EU.</figcaption>
     </figure>
 
@@ -76,6 +76,14 @@
         <p>In a smoke test, plain similarity search left the reference examples outside the top five results, and the writer agent ignored negative examples. I tagged all 20 sources with one of five roles and filter by role in the database. Each agent now receives exactly the material its task needs (Fig. 3).</p>
       </li>
       <li>
+        <h3>Hybrid search in the database I already run</h3>
+        <p>Legal texts hinge on exact terms: section numbers, abbreviations, fixed phrases. Meaning-based search alone misses them, keyword search alone misses paraphrases. Since November 2026 both run inside Postgres and their rankings are fused, with one query per application question and chunks that carry their document and section title. No extra search service, no extra processor for the data.</p>
+      </li>
+      <li>
+        <h3>EU vendors where the quality allows it</h3>
+        <p>Embeddings are moving from AWS to Mistral, an EU model provider, with the same vector size, so no schema change. For the agents themselves I tested an open-weight model hosted in the EU and stayed with Claude through AWS's EU inference for now: switching would change the quality of the core output, and I have not measured that yet.</p>
+      </li>
+      <li>
         <h3>Language as a guardrail</h3>
         <p>Toward the applicant, the system never labels a draft as eligible. Eligibility is the assessor's decision, and advice close to tax consulting is regulated in Germany. Drafts are described as improvable through further iterations.</p>
       </li>
@@ -88,7 +96,7 @@
 
     <section class="prose">
       <h2>How I build it</h2>
-      <p>I act as product owner and architect. A product owner agent turns my decisions into feature specs and architecture decision records in an Obsidian vault. A dev agent in Claude Code implements each spec, writes tests and opens a pull request with a preview deployment. I review every pull request, with a separate Claude session as second opinion. Quality gates with production tests close every release stage.</p>
+      <p>I act as product owner and architect. A product owner agent turns my decisions into feature specs and architecture decision records in an Obsidian vault. A dev agent in Claude Code implements each spec, writes tests and opens a pull request. I review every pull request, with a separate Claude session as second opinion. Quality gates with production tests close every release stage.</p>
     </section>
 
     <figure>
@@ -99,14 +107,16 @@
     <section class="prose">
       <h2>Open questions I am working on</h2>
       <p>When does a multi-agent review loop converge, and when does it start to circle? And how can a system check reliably that every statement in a draft is backed by a fact the applicant supplied?</p>
+      <p>A third one: how close is a draft to fundable, as a number? I considered a hosted decision model that returns calibrated probabilities, and decided against it: it runs only in the US, and there is no labelled set of official decisions to calibrate against. The next step is a per-section score from a fixed checklist derived from the assessor guidelines, every point traceable to its source. Toward applicants it will read as criteria met, not as a chance of approval.</p>
 
       <h2>Where it stands</h2>
       <ul>
-        <li>The first release is complete and live, from login to PDF export, documented in 8 architecture decision records and covered by more than 150 automated tests.</li>
+        <li>The first release is complete, from login to PDF export, documented in 10 architecture decision records and covered by close to 400 automated tests.</li>
+        <li>It ran in production in late summer 2026. Hosting is paused for now: I test with first users on my own machine, which keeps cost near zero and data under my control.</li>
         <li>The first real test case is RNDRDY itself: the system is drafting the research allowance application for its own development.</li>
         <li>Generated drafts are evaluated against the official positive and negative examples and the assessor guidelines.</li>
       </ul>
-      <p><b>Next:</b> a pilot with a first external company, then measured results on this page.</p>
+      <p><b>Next:</b> sessions with a first external user, then measured results on this page.</p>
 
     </section>
 
@@ -124,7 +134,7 @@
 
   <footer class="site-foot">
     <p><a href="../index.html">Back to all projects</a> or <a href="https://www.linkedin.com/in/nick-junge/">reach me on LinkedIn</a>.</p>
-    <p>Written and built by Nick Junge. Last updated October 2026.</p>
+    <p>Written and built by Nick Junge. Last updated November 2026.</p>
   </footer>
 
 </div>
