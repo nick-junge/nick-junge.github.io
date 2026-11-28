@@ -111,8 +111,9 @@
 
       <h2>Where it stands</h2>
       <ul>
-        <li>The first release is complete, from login to PDF export, documented in 10 architecture decision records and covered by close to 400 automated tests.</li>
-        <li>It ran in production in late summer 2026. Hosting is paused for now: I test with first users on my own machine, which keeps cost near zero and data under my control.</li>
+        <li>The first release is complete, from login to PDF export, documented in 10 architecture decision records and covered by more than 400 automated tests.</li>
+        <li>It ran in production in late summer 2026. Hosting is paused for now: I test with first users on my own machine, which keeps cost near zero and data under my control. A test user reaches that local instance through a secure tunnel, without a public deployment.</li>
+        <li>After a draft is ready, the user sees a rough estimate of the expected allowance on the application page and receives a confirmation email with a link to it. The draft itself stays behind the login rather than being attached.</li>
         <li>The first real test case is RNDRDY itself: the system is drafting the research allowance application for its own development.</li>
         <li>Generated drafts are evaluated against the official positive and negative examples and the assessor guidelines.</li>
       </ul>
